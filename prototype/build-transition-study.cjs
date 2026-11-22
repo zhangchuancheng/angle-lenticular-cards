@@ -23,6 +23,7 @@ document.querySelectorAll('[data-width]').forEach(button=>button.onclick=()=>set
 const rendering=s=>s.slice(s.indexOf('function reflectSurface(){'),s.indexOf('let lastTime=0;'));
 assert.equal(rendering(page).replace('const blend=smooth(.5-transitionWidth/2,.5+transitionWidth/2,f),bend=Math.sin(Math.PI*blend);',old),rendering(baseline));
 page=require('./apply-transition-modes.cjs')(page);
+page=require('./apply-textured-foil.cjs')(page);
 new Function(page.match(/<script>([\s\S]*?)<\/script>/)[1]);
 fs.writeFileSync(path.join(root,'baseline24.html'),baseline);
 fs.writeFileSync(path.join(root,'transition32.html'),page);

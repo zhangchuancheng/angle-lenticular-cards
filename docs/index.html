@@ -8,6 +8,12 @@
 .transition-study{border:1px solid #ffffff25;border-radius:12px;padding:16px;margin-top:20px}.transition-study p{font-size:12px;margin:0 0 12px}.transition-study a{font-size:12px;color:#cbd3b4}.transition-options{display:flex;gap:10px;margin-bottom:12px}.transition-options button{flex:1;border:1px solid #ffffff30;border-radius:8px;background:#25262a;color:#ddd;padding:12px}.transition-options button[aria-pressed=true]{background:#d9fa7b;color:#171914;border-color:#d9fa7b}main{max-width:1400px;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start;padding:28px 32px 36px}.preview-area{display:grid;grid-template-columns:minmax(0,1fr) 240px;align-items:center;gap:20px;position:sticky;top:20px;min-width:0}.preview-area .stage{min-height:0;padding:25px 0 38px;width:100%;height:auto}.preview-area .card{width:100%;max-width:350px}.preview-area .drag-hint{bottom:0;letter-spacing:0;white-space:nowrap}.compare-panel{min-width:0;background:#18191d;border:1px solid #ffffff20;border-radius:14px;padding:16px;font-size:13px}.panel-heading{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}.panel-heading label{font-weight:600;font-size:15px}.panel-heading span{font-size:11px;color:#9ba18f}.compare-panel select{width:100%;border:1px solid #ffffff30;background:#24252b;color:#f1f1ec;border-radius:8px;padding:10px 7px;font:inherit;min-height:42px}.compare-panel select:focus-visible{outline:2px solid #d9fa7b;outline-offset:2px}.style-description{font-size:12px;line-height:1.65;margin:12px 0;min-height:60px}.compare-panel .transition-study{border:0;border-radius:0;padding:0;margin:0}.compare-panel .row{margin:0 0 6px}.compare-panel .labels{font-size:10px;margin:3px 0 10px}.compare-panel input[type=range]{margin:0;min-height:24px}.compare-panel .transition-options{gap:6px;margin:8px 0}.compare-panel .transition-options button{padding:8px 4px;font-size:11px}.compare-panel #transitionNote{font-size:11px;line-height:1.6;margin:8px 0;color:#a5a5ac}.angle-controls{border-top:1px solid #ffffff18;padding-top:12px;margin-top:12px}.compare-actions{display:flex;gap:6px;margin:12px 0}.compare-actions button{flex:1;border:1px solid #ffffff25;background:#25262b;color:#eee;border-radius:8px;padding:9px 5px;font:inherit;font-size:11px;min-height:38px}.snapshot-link{font-size:11px;color:#cbd3b4}.info{align-self:start}.compare-panel [hidden]{display:none!important}
 @media(max-width:1100px){main{grid-template-columns:minmax(0,1fr);max-width:820px}.preview-area{position:static;grid-template-columns:minmax(0,1fr) 270px}.info{width:100%;max-width:680px;margin:28px auto 0}.preview-area .card{max-width:320px}}
 @media(max-width:600px){main{padding:8px 16px 26px;gap:14px}.preview-area{grid-template-columns:1fr;gap:10px}.preview-area .stage{padding:8px 0 22px}.preview-area .card{width:min(215px,34svh,68vw);max-width:100%}.preview-area .drag-hint{font-size:10px}.compare-panel{padding:12px;width:100%}.panel-heading{flex-direction:row;align-items:center;justify-content:space-between;margin-bottom:7px}.panel-heading label{font-size:13px}.style-description{min-height:0;font-size:11px;line-height:1.5;margin:6px 0}.compare-panel select{min-height:38px;padding:7px;font-size:12px}.compare-panel #transitionNote{display:none}.compare-panel .transition-options{margin:6px 0}.compare-panel .row{font-size:12px;margin-bottom:0}.compare-panel .labels{margin:0 0 4px}.angle-controls{margin-top:6px;padding-top:6px}.compare-actions{margin:6px 0}.compare-actions button{min-height:34px;padding:7px 5px}.snapshot-link{display:inline-block;font-size:10px}.info{margin-top:14px}}
+
+.modes{flex-wrap:wrap}.modes button{flex:1 1 auto;white-space:nowrap}
+.textured-note{margin:-5px 0 17px;color:#c7b998;font-size:12px;line-height:1.7}
+.textured-note button{border:1px solid #baa26788;border-radius:5px;background:#332b1b;color:#f4d990;padding:3px 8px;cursor:pointer}
+.textured-note button[aria-pressed=true]{background:#dfc17a;color:#211a0d}
+.compare-panel select:disabled{opacity:.45;cursor:not-allowed}
 </style>
 <header><div class="logo">ANGLE<i> /</i></div><small>三张照片 · 一张镭射卡</small></header>
 <main><section class="preview-area"><section class="stage"><div class="card" id="card" tabindex="0" aria-label="左右拖动光栅卡片，也可使用观看角度滑块"><canvas id="view" width="700" height="1000"></canvas></div><div class="drag-hint">← 按住卡面，慢慢左右拖动 →</div></section><aside class="compare-panel" aria-label="变画方案对照">
@@ -31,7 +37,7 @@
 <section class="info"><div class="eyebrow">THREE IMAGES. ONE SURFACE.</div><h1>换个角度，<br>看见<em>另一面。</em></h1><p>一张卡，三种画面。<br>上传你的照片，左右拖动卡片，<br>看画面与彩色反光随角度变化。</p><div class="slots"><button class="slot" data-pos="-1"><b>01 / LEFT</b>左侧画面</button><button class="slot active" data-pos="0"><b>02 / CENTER</b>正面画面</button><button class="slot" data-pos="1"><b>03 / RIGHT</b>右侧画面</button></div>
 <div class="photo-tray" aria-label="三张照片的顺序">
 <button class="photo" data-photo="0" aria-label="调整左侧照片"><img alt="左侧照片预览"><span>01 左侧 · 调整</span></button><button class="photo" data-photo="1" aria-label="调整正面照片"><img alt="正面照片预览"><span>02 正面 · 调整</span></button><button class="photo" data-photo="2" aria-label="调整右侧照片"><img alt="右侧照片预览"><span>03 右侧 · 调整</span></button>
-</div><input id="singleFile" hidden type="file" accept="image/jpeg,image/png,image/webp,image/avif"><div class="controls"><div class="modes"><button class="active" data-mode="foil">镭射变画</button><button data-mode="plain">原色对照</button></div><div class="row"><label for="strength">镭射强度</label><span id="strengthValue" class="value">70%</span></div><input id="strength" type="range" min="0" max="100" value="70"><div class="actions"><button id="upload">＋ 一次上传三张照片</button></div><input id="files" hidden type="file" accept="image/*" multiple><p class="foot">照片仅在本机处理，不上传服务器 · 点击缩略图调整大小和位置</p><div class="status" id="status" role="status"></div></div></section></main><footer><span>ANGLE / THREE VIEWS, ONE CARD</span><span><a href="iridescent-compare.html" target="_blank" rel="noopener">查看保留的 E/F 对照 ↗</a></span></footer>
+</div><input id="singleFile" hidden type="file" accept="image/jpeg,image/png,image/webp,image/avif"><div class="controls"><div class="modes"><button class="active" data-mode="foil">镭射变画</button><button data-mode="textured">扇形光栅</button><button data-mode="plain">原色对照</button></div><p id="texturedNote" class="textured-note" hidden>细密光栅从上缘中点向下放射，纹路固定，随角度逐条明暗变化。<button id="texturedExampleButton" type="button">森林示例</button>，也可点击上方的画面按钮切换照片。</p><div class="row"><label for="strength">镭射强度</label><span id="strengthValue" class="value">70%</span></div><input id="strength" type="range" min="0" max="100" value="70"><div class="actions"><button id="upload">＋ 一次上传三张照片</button></div><input id="files" hidden type="file" accept="image/*" multiple><p class="foot">照片仅在本机处理，不上传服务器 · 点击缩略图调整大小和位置</p><div class="status" id="status" role="status"></div></div></section></main><footer><span>ANGLE / THREE VIEWS, ONE CARD</span><span><a href="iridescent-compare.html" target="_blank" rel="noopener">查看保留的 E/F 对照 ↗</a></span></footer>
 <dialog id="cropDialog" aria-labelledby="cropTitle">
  <div class="crop-heading"><div><span class="eyebrow">FRAME YOUR PHOTO</span><h2 id="cropTitle">调整照片</h2></div><button id="cropCancel" aria-label="取消裁剪调整">取消</button></div>
  <div class="crop-tabs" role="group" aria-label="选择要调整的照片"><button data-edit="0">01 左侧</button><button data-edit="1">02 正面</button><button data-edit="2">03 右侧</button></div>
@@ -310,4 +316,245 @@ function selectTransitionStyle(value){
 $('#transitionStyle').onchange=e=>selectTransitionStyle(e.target.value);
 $('#lensCount').oninput=e=>{lensCount=+e.target.value;$('#lensValue').textContent=lensCount+' 列';wake();};
 $('#midpoint').onclick=()=>{stopAuto();setTarget(target<0?-.5:.5);};
+
+// Both the print and the radial grooves stay fixed on the card.
+// This is an artistic approximation of packaging foil, not a material simulation.
+let texturedArtwork=-1,texturedExample=null;
+let texturedLight=1,texturedLightTarget=1;
+const texturedImage=new Image();
+texturedImage.onload=()=>{
+ const art=document.createElement('canvas');art.width=W;art.height=H;
+ const paint=art.getContext('2d');
+ const scale=Math.max(W/texturedImage.width,H/texturedImage.height);
+ const width=texturedImage.width*scale,height=texturedImage.height*scale;
+ paint.drawImage(texturedImage,(W-width)/2,(H-height)/2,width,height);
+ const shade=paint.createLinearGradient(0,0,0,470);
+ shade.addColorStop(0,'rgba(3,19,17,.46)');shade.addColorStop(1,'rgba(3,19,17,0)');
+ paint.fillStyle=shade;paint.fillRect(0,0,W,470);
+ const gold=paint.createLinearGradient(0,130,0,345);
+ gold.addColorStop(0,'#fff0ba');gold.addColorStop(.42,'#c8984f');gold.addColorStop(.7,'#f6d994');gold.addColorStop(1,'#a66c34');
+ paint.textAlign='center';paint.fillStyle=gold;
+ paint.shadowColor='rgba(5,13,10,.95)';paint.shadowBlur=18;paint.shadowOffsetY=5;
+ paint.font='24px Georgia,serif';paint.fillText('A STORY OF',W/2,171);
+ paint.font='bold 91px Georgia,serif';paint.fillText('ECHOES',W/2,266);
+ paint.font='bold 37px Georgia,serif';paint.fillText('OF THE FOREST',W/2,322);
+ paint.shadowBlur=0;paint.shadowOffsetY=0;
+ paint.strokeStyle='rgba(240,203,129,.82)';paint.lineWidth=2;
+ paint.beginPath();paint.moveTo(224,346);paint.lineTo(476,346);paint.stroke();
+ texturedExample=art;wake();
+};
+texturedImage.src='textured-forest-cover.png';
+const texturedWidth=W,texturedHeight=H;
+const texturedCanvas=document.createElement('canvas');
+texturedCanvas.width=texturedWidth;texturedCanvas.height=texturedHeight;
+const texturedCtx=texturedCanvas.getContext('2d',{willReadFrequently:true});
+const texturedPixels=texturedCtx.createImageData(texturedWidth,texturedHeight);
+const texturedCount=texturedWidth*texturedHeight,texturedAngleCount=4096;
+const texturedDirection=new Uint16Array(texturedCount);
+const texturedFacet=new Float32Array(texturedCount);
+const texturedRelief=new Float32Array(texturedCount);
+const texturedResponse=new Float32Array(texturedAngleCount);
+const texturedPrint=new Float32Array(texturedCount);
+const texturedWarm=new Float32Array(texturedCount);
+let texturedInk=null,texturedInkSource=null,texturedGeometryWidth=0;
+const texturedHarmonics=[.41015625,.234375,.087890625,.01953125,.001953125];
+const texturedSinc=value=>Math.abs(value)<.0001?1:Math.sin(value)/value;
+
+function prepareTexturedGrooves(){
+ // Sample at the displayed size as well as the canvas size. Near the apex,
+ // subpixel grooves merge into their average instead of producing moire.
+ const displayWidth=Math.max(1,Math.round(canvas.clientWidth)||350);
+ if(displayWidth===texturedGeometryWidth)return;
+ texturedGeometryWidth=displayWidth;
+ const footprintScale=W/displayWidth,pitch=.0082,apexX=W*.5,apexY=0;
+ for(let y=0;y<texturedHeight;y++)for(let x=0;x<texturedWidth;x++){
+  const i=y*texturedWidth+x,dx=x+.5-apexX,dy=y+.5-apexY;
+  const radius2=dx*dx+dy*dy,angle=Math.atan2(dx,dy);
+  const phase=angle/pitch,wave=phase*Math.PI*2;
+  const footprintX=dy/radius2/pitch*footprintScale;
+  const footprintY=Math.abs(dx)/radius2/pitch*footprintScale;
+  const footprint=footprintX+footprintY;
+  const resolved=1-smooth(.36,.78,footprint);
+  const ridge=Math.floor(phase),hash=Math.sin(ridge*127.1)*43758.5453;
+  const grainHash=Math.sin(x*127.1+y*311.7)*43758.5453;
+  const grain=.88+.12*(grainHash-Math.floor(grainHash));
+  // Each physical ridge has one fixed direction and a slightly different
+  // response. Changing the viewing angle never moves its spatial phase.
+  const direction=(ridge+.5)*pitch+(hash-Math.floor(hash)-.5)*.018;
+  texturedDirection[i]=Math.max(0,Math.min(texturedAngleCount-1,Math.round((direction/Math.PI+.5)*(texturedAngleCount-1))));
+  // Integrate the narrow crest over a screen pixel. Filtering its harmonics
+  // keeps the groove from breaking into dots when the card is small.
+  let crest=.24609375;
+  for(let harmonic=1;harmonic<=5;harmonic++){
+   crest+=texturedHarmonics[harmonic-1]*Math.cos(wave*harmonic)*texturedSinc(Math.PI*harmonic*footprintX)*texturedSinc(Math.PI*harmonic*footprintY);
+  }
+  texturedFacet[i]=(.06*(1-resolved)+Math.max(0,crest)*resolved)*grain;
+  texturedRelief[i]=.5*Math.cos(wave)*texturedSinc(Math.PI*footprintX)*texturedSinc(Math.PI*footprintY)*resolved*grain;
+ }
+}
+
+function prepareTexturedPrint(artwork){
+ if(artwork===texturedInkSource)return;
+ texturedInkSource=artwork;
+ texturedCtx.clearRect(0,0,texturedWidth,texturedHeight);
+ texturedCtx.drawImage(artwork,0,0,texturedWidth,texturedHeight);
+ texturedInk=texturedCtx.getImageData(0,0,texturedWidth,texturedHeight).data;
+ for(let i=0,k=0;i<texturedCount;i++,k+=4){
+  const r=texturedInk[k],g=texturedInk[k+1],b=texturedInk[k+2];
+  texturedPrint[i]=.2+.8*Math.sqrt((r*.2126+g*.7152+b*.0722)/255);
+  texturedWarm[i]=Math.max(0,Math.min(1,(r*.8+g*.4-b*1.1)/130));
+ }
+}
+function paintTexturedFoil(){
+ if(power===0)return;
+ prepareTexturedGrooves();
+ prepareTexturedPrint(texturedArtwork<0?texturedExample:pictures[texturedArtwork]);
+ const ink=texturedInk,out=texturedPixels.data,sweep=current*.92;
+ for(let a=0;a<texturedAngleCount;a++){
+  const angle=(a/(texturedAngleCount-1)-.5)*Math.PI;
+  const distance=(angle-sweep)/.25;
+  texturedResponse[a]=Math.exp(-distance*distance*1.35);
+ }
+ for(let i=0,k=0;i<texturedCount;i++,k+=4){
+  // Light is reflected by the narrow groove faces, not by a filled cone.
+  // A faint fixed relief remains visible even after the sweep fades out.
+  const reflection=power*(.055+texturedLight*.72*texturedResponse[texturedDirection[i]])*texturedFacet[i]*texturedPrint[i];
+  const emboss=1+power*.11*texturedRelief[i],warm=texturedWarm[i];
+  const red=ink[k]*emboss,green=ink[k+1]*emboss,blue=ink[k+2]*emboss;
+  out[k]=Math.min(255,red+(255-red)*reflection);
+  out[k+1]=Math.min(255,green+(255-green)*reflection*(.96-.07*warm));
+  out[k+2]=Math.min(255,blue+(255-blue)*reflection*(.9-.22*warm));
+  out[k+3]=255;
+ }
+ texturedCtx.putImageData(texturedPixels,0,0);
+ ctx.drawImage(texturedCanvas,0,0,W,H);
+}
+window.addEventListener('resize',()=>{if(mode==='textured')wake();});
+function drawTexturedFoil(){
+ ctx.clearRect(0,0,W,H);
+ const artwork=texturedArtwork<0?texturedExample:pictures[texturedArtwork];
+ if(!artwork)return;
+ ctx.drawImage(artwork,0,0,W,H);
+ if(power)paintTexturedFoil();
+ const shade=ctx.createLinearGradient(0,0,0,H);
+ shade.addColorStop(0,'rgba(0,0,0,.12)');
+ shade.addColorStop(.5,'rgba(0,0,0,0)');
+ shade.addColorStop(1,'rgba(0,0,0,.18)');
+ ctx.fillStyle=shade;ctx.fillRect(0,0,W,H);
+ $('#card').style.transform=`rotateY(${current*8}deg) rotateZ(${current*.5}deg)`;
+ $('#angle').textContent=`${Math.round(current*28)>0?'+':''}${Math.round(current*28)}°`;
+ document.querySelectorAll('.slot').forEach((button,i)=>button.classList.toggle('active',i===texturedArtwork));
+}
+const drawChangingCard=draw;
+draw=function(){if(mode==='textured')drawTexturedFoil();else drawChangingCard();};
+let texturedSweepStart=null,texturedSweepFrom=0,texturedSweepLight=1;
+const tickChangingCard=tick;
+tick=function(time){
+ if(mode!=='textured'){tickChangingCard(time);return;}
+ raf=0;
+ const dt=lastTime?Math.min(40,time-lastTime):16.7;lastTime=time;
+ if(auto){
+  if(texturedSweepStart===null)texturedSweepStart=time;
+  const elapsed=time-texturedSweepStart;
+  if(elapsed<650){
+   const settle=smooth(0,650,elapsed);
+   target=texturedSweepFrom+(-1-texturedSweepFrom)*settle;
+   texturedLightTarget=texturedSweepLight*(1-settle);
+  }else{
+   const progress=Math.min(1,(elapsed-650)/4400);
+   target=-1+2*smooth(0,1,progress);
+   texturedLightTarget=smooth(0,.18,progress)*(1-smooth(.78,1,progress));
+   if(progress===1){auto=false;$('#auto').textContent='再次演示';}
+  }
+  $('#position').value=Math.round(target*1000);
+ }
+ current+=(target-current)*(1-Math.exp(-dt/95));
+ texturedLight+=(texturedLightTarget-texturedLight)*(1-Math.exp(-dt/130));
+ if(Math.abs(target-current)<.0001)current=target;
+ if(Math.abs(texturedLightTarget-texturedLight)<.001)texturedLight=texturedLightTarget;
+ draw();
+ if(auto||current!==target||texturedLight!==texturedLightTarget)raf=requestAnimationFrame(tick);
+ else lastTime=0;
+};
+const stopChangingAuto=stopAuto;
+stopAuto=function(){
+ stopChangingAuto();
+ if(mode==='textured'){texturedSweepStart=null;texturedLightTarget=1;}
+};
+const changingAutoClick=$('#auto').onclick;
+$('#auto').onclick=()=>{
+ if(mode!=='textured'){changingAutoClick();return;}
+ if(auto){auto=false;texturedLightTarget=texturedLight;$('#auto').textContent='继续演示';}
+ else{
+  if($('#auto').textContent==='继续演示'){
+   // Resume from the same animation phase instead of jumping to the left.
+   texturedSweepStart=performance.now()-texturedPausedElapsed;
+  }else{
+   texturedSweepStart=null;texturedSweepFrom=current;texturedSweepLight=texturedLight;
+  }
+  auto=true;$('#auto').textContent='暂停演示';
+ }
+ if(!auto)texturedPausedElapsed=texturedSweepStart===null?0:performance.now()-texturedSweepStart;
+ wake();
+};
+let texturedPausedElapsed=0;
+$('#strength').addEventListener('input',()=>{
+ if(mode==='textured'&&!auto){texturedLightTarget=1;wake();}
+});
+const originalCoverCopy={
+ title:document.title,
+ header:document.querySelector('header small').textContent,
+ eyebrow:document.querySelector('.eyebrow').textContent,
+ heading:document.querySelector('h1').innerHTML,
+ intro:document.querySelector('.info > p').innerHTML
+};
+
+function syncTexturedControls(){
+ const active=mode==='textured';
+ document.title=active?'ANGLE — 扇形光栅金箔':originalCoverCopy.title;
+ document.querySelector('header small').textContent=active?'扇形光栅 · 金属箔预览':originalCoverCopy.header;
+ document.querySelector('.eyebrow').textContent=active?'ONE IMAGE. MOVING LIGHT.':originalCoverCopy.eyebrow;
+ document.querySelector('h1').innerHTML=active?'转动卡面，<br>看见<em>金属的光。</em>':originalCoverCopy.heading;
+ document.querySelector('.info > p').innerHTML=active?'从顶部中点展开的细密光栅。<br>纹路固定，转动时依次接住光。':originalCoverCopy.intro;
+ $('#texturedNote').hidden=!active;
+ $('#texturedExampleButton').setAttribute('aria-pressed',String(texturedArtwork<0));
+ $('#transitionStyle').disabled=active;
+ $('#bControls').hidden=active||transitionStyle!=='b';
+ $('#lensControls').hidden=active||transitionStyle!=='lenses';
+ $('#midpoint').hidden=active;
+ $('#styleDescription').textContent=active?'放射状光栅固定在画面表面；拖动时，不同方向的细纹依次亮起。':styleDescriptions[transitionStyle];
+ document.querySelector('label[for="strength"]').textContent=active?'金箔反光强度':'镭射强度';
+ document.querySelector('.panel-heading span').textContent=active?'固定画面 · 扇形光栅':'同一组照片 · F 版反光';
+ $('#card').setAttribute('aria-label',active?'左右拖动卡面，观察纹理金箔反光':'左右拖动光栅卡片，也可使用观看角度滑块');
+ $('.drag-hint').textContent=active?'← 拖动卡面，看放射细纹依次亮起 →':'← 按住卡面，慢慢左右拖动 →';
+}
+let lastSurfaceMode=mode;
+document.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>{
+ if(mode!==lastSurfaceMode&&(mode==='textured'||lastSurfaceMode==='textured')){
+  stopAuto();texturedSweepStart=null;
+ }
+ lastSurfaceMode=mode;
+ syncTexturedControls();wake();
+}));
+$('#texturedExampleButton').onclick=()=>{
+ stopAuto();texturedArtwork=-1;syncTexturedControls();wake();
+};
+document.querySelectorAll('[data-pos]').forEach(button=>{
+ const oldClick=button.onclick;
+ button.onclick=()=>{
+  if(mode!=='textured'){oldClick();return;}
+  stopAuto();texturedArtwork=+button.dataset.pos+1;syncTexturedControls();wake();
+ };
+});
+const acceptChangingPhotos=acceptPhotos;
+acceptPhotos=async function(files,index=null){
+ await acceptChangingPhotos(files,index);
+ if(mode==='textured'&&pictures.length){texturedArtwork=index===null?1:index;wake();}
+};
+if(new URLSearchParams(location.search).get('surface')==='textured'){
+ mode='textured';
+ document.querySelectorAll('[data-mode]').forEach(button=>button.classList.toggle('active',button.dataset.mode==='textured'));
+}
+lastSurfaceMode=mode;
+syncTexturedControls();
 </script></html>

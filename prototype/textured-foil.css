@@ -1,0 +1,6 @@
+
+.modes{flex-wrap:wrap}.modes button{flex:1 1 auto;white-space:nowrap}
+.textured-note{margin:-5px 0 17px;color:#c7b998;font-size:12px;line-height:1.7}
+.textured-note button{border:1px solid #baa26788;border-radius:5px;background:#332b1b;color:#f4d990;padding:3px 8px;cursor:pointer}
+.textured-note button[aria-pressed=true]{background:#dfc17a;color:#211a0d}
+.compare-panel select:disabled{opacity:.45;cursor:not-allowed}
